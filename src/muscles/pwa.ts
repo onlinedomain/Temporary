@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 
 interface InstallEvent extends Event { prompt(): Promise<void> }
 
-const running = document.querySelector<HTMLMetaElement>('meta[name="app-version"]')?.content ?? ''
+/** Version de la page affichée, inscrite dans index.html par scripts/stamp-muscles.mjs. */
+export const running = document.querySelector<HTMLMetaElement>('meta[name="app-version"]')?.content ?? ''
 const installed = () =>
   matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
 

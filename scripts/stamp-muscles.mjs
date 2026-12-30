@@ -11,7 +11,10 @@ const version = sha(JSON.stringify(files)).slice(0, 12)
 
 const page = fs.readFileSync(dir + 'index.html', 'utf8')
 if (!page.includes('%VERSION%')) throw new Error('index.html : marque %VERSION% introuvable')
-const stamped = page.replace('%VERSION%', version)
+// La version figure aussi dans les adresses : le navigateur garde des fichiers en mémoire, hors
+// de portée du service worker, et pourrait sinon mêler un ancien style à une nouvelle page.
+const stamped = page.replace('%VERSION%', version).replace(/"\.\/(app\.js|index\.css)"/g, `"./$1?v=${version}"`)
+if (stamped.split('?v=').length !== 3) throw new Error('index.html : app.js ou index.css introuvable')
 fs.writeFileSync(dir + 'index.html', stamped)
 files['index.html'] = sha(stamped)
 fs.writeFileSync(dir + 'version.json', JSON.stringify({ version, files }, null, 1) + '\n')

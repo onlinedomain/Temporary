@@ -1,8 +1,8 @@
 {
- "version": "39c5b1371ab1",
+ "version": "dd5bb51a00d9",
  "files": {
   "anatomy.glb": "3b44f750ace77d78e0ace36204bcff6251a663735b158ee3ea6a044fbdbefad0",
-  "app.js": "b8a3f384ed84316bb2d97d74f4518344f157069f40610acfd89c9b89f8f07035",
+  "app.js": "f7b9caa91dbec928f101be3a390e88f36cff42065ef0d2139cc4d6a916aae01b",
   "apple-touch-icon.png": "98069728f6a1fe35da45893b9963b72815106d4717193cc2d8c8e7a132c092d1",
   "familjen-grotesk-extra-wght-normal.woff2": "794a91c050293fef9a63f96edff17b2172f6423983f591c5c056205fe8419fa3",
   "familjen-grotesk-latin-ext-wght-normal.woff2": "915a0d8da593b54d0460b1f890909fd47a8cd612f857b31ba6d59ef5dd55df73",
@@ -11,7 +11,7 @@
   "icon-192.png": "da373e2351b564a7f0d353945b7a79f90e4dfd87cc131461bbf0ce5d53f44712",
   "icon-512.png": "f504f408d52b97116f04b6805d517056ed1365536585e55d97bdb0ebf359b14b",
   "index.css": "6102cde79b42d2f3dad01245a0128251223ad0eec4525b085d652adf14f194b2",
-  "index.html": "5090fcf96edef1bcdb13d8d0158984890697d9d4132c26eceae88c74942db5a6",
+  "index.html": "f1587901cca5b932d0af14297b1baca8e58a24d3a22bf1796e3688a228f0a622",
   "manifest.webmanifest": "6f4a7c806627ad5a41e7177dc88a7990ccc22769772b6c00fbbfa50e2e284783"
  }
 }

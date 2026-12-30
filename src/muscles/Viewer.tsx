@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { running } from './pwa'
 import { Stage, type Shot } from './stage'
 
 export function Viewer({ shot, label, children }: { shot: Shot; label: string | null; children?: React.ReactNode }) {
@@ -27,7 +28,7 @@ export function Viewer({ shot, label, children }: { shot: Shot; label: string | 
       marker.current.dataset.side = x + 60 + (marker.current.firstElementChild as HTMLElement).offsetWidth > right ? 'left' : 'right'
     }
     current.show(latest.current)
-    current.load(new URL('anatomy.glb', document.baseURI).href, (r) => alive && setRatio(r)).then(
+    current.load(new URL(`anatomy.glb?v=${running}`, document.baseURI).href, (r) => alive && setRatio(r)).then(
       () => alive && setState('ready'),
       () => alive && setState('failed'),
     )
