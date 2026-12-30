@@ -16,7 +16,7 @@ Un muscle s’allume en rouge sur un corps en 3D que l’on peut tourner, et il 
 
 Le corps compte plus de 600 muscles. La liste en retient 208 : une paire gauche et droite compte pour un seul, et certains petits muscles répétés sont regroupés. Elle se modifie dans `src/muscles/data.ts`. `scripts/build-muscles-model.mjs` refabrique le modèle 3D et les angles de vue.
 
-En local, `npm run dev`, puis ouvrir `/muscles/`.
+Le dossier `muscles/` contient la page déjà compilée, qui s’affiche telle quelle sur GitHub Pages. Le code est dans `src/muscles/` : `npm run dev:muscles` pour le modifier, puis `npm run build:muscles` et un commit pour mettre la page à jour.
 
 ## Coach d’échecs
 
@@ -42,4 +42,4 @@ Chaque envoi sur `main` publie le site avec GitHub Pages (Settings → Pages →
 
 Code : GPL-3.0, comme [Stockfish.js](https://github.com/nmrugg/stockfish.js).
 
-Modèle 3D (`public/muscles/anatomy.glb`) : CC BY-SA 4.0, voir `public/muscles/LICENSE.md`.
+Modèle 3D (`muscles/anatomy.glb`) : CC BY-SA 4.0, voir `muscles/LICENSE.md`.

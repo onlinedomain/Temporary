@@ -1,4 +1,4 @@
-// Fabrique public/muscles/anatomy.glb et src/muscles/views.json à partir de l'atlas
+// Fabrique muscles/anatomy.glb et src/muscles/views.json à partir de l'atlas
 // Z-Anatomy (CC BY-SA 4.0) empaqueté sur npm. À relancer seulement si data.ts change
 // ses maillages ; les fichiers produits sont versionnés.
 //
@@ -220,7 +220,7 @@ for (const [key, p] of pieces) {
 }
 doc.getRoot().getAsset().copyright = 'Z-Anatomy, CC BY-SA 4.0, d’après BodyParts3D © DBCLS'
 await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeNormal: 8 }))
-fs.mkdirSync('public/muscles', { recursive: true })
-await io.write('public/muscles/anatomy.glb', doc)
+fs.mkdirSync('muscles', { recursive: true })
+await io.write('muscles/anatomy.glb', doc)
 fs.writeFileSync('src/muscles/views.json', JSON.stringify(views).replaceAll('},"', '},\n"') + '\n')
-console.log(pieces.size, 'pièces,', total, 'triangles,', (fs.statSync('public/muscles/anatomy.glb').size / 1e6).toFixed(1), 'Mo')
+console.log(pieces.size, 'pièces,', total, 'triangles,', (fs.statSync('muscles/anatomy.glb').size / 1e6).toFixed(1), 'Mo')

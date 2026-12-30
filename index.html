@@ -11,6 +11,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Si le site est publié sans compilation, ce script est introuvable : on ouvre alors la page des muscles. -->
+    <script type="module" src="/src/main.tsx" onerror="location.replace('./muscles/')"></script>
   </body>
 </html>
