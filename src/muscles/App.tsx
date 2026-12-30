@@ -5,6 +5,8 @@ import {
   type Mode, type Progress, type Session,
 } from './quiz'
 import type { Shot } from './stage'
+import { loadStats, record, saveStats } from './stats'
+import { StatsPanel } from './StatsPanel'
 import { Viewer } from './Viewer'
 
 type Screen =
@@ -19,6 +21,9 @@ export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const [mode, setMode] = useState<Mode>('choix')
   const [progress, setProgress] = useState<Progress>(loadProgress)
+  const [stats, setStats] = useState(loadStats)
+  /** Résultat de la question affichée, null tant qu'on n'a pas répondu. */
+  const [last, setLast] = useState<boolean | null>(null)
   const [preview, setPreview] = useState<RegionId | null>(null)
   const [isolate, setIsolate] = useState(false)
   const [wide, setWide] = useState(false)
@@ -28,9 +33,11 @@ export function App() {
   const go = (next: Screen) => {
     setWide(false)
     setPreview(null)
+    setLast(null)
     setScreen(next)
     window.scrollTo(0, 0)
     panel.current?.scrollTo(0, 0)
+    panel.current?.parentElement?.scrollTo(0, 0) // écran moyen : c'est la page entière qui défile
   }
   const start = (title: string, muscles: Muscle[], count = muscles.length, how = mode) => {
     const session = { title, mode: how, ids: shuffle(muscles).slice(0, count).map((m) => m.id), index: 0, wrong: [] }
@@ -41,6 +48,10 @@ export function App() {
     const next = { ...progress, [id]: right }
     setProgress(next)
     saveProgress(next)
+    const counted = record(stats, right)
+    setStats(counted)
+    saveStats(counted)
+    setLast(right)
     if (screen.name !== 'quiz') return
     // Sauvegarde dès la réponse : fermer la page ne repose pas la question.
     const s = screen.session
@@ -64,8 +75,8 @@ export function App() {
   )
 
   return (
-    <div className="app">
-      <Viewer shot={shot}>
+    <div className="app" data-screen={screen.name}>
+      <Viewer shot={shot} label={muscle && (screen.name === 'learn' || last !== null ? muscle.name : '?')}>
         {muscle && (
           <>
             <button aria-pressed={wide} onClick={() => setWide(!wide)}>Corps entier</button>
@@ -76,7 +87,7 @@ export function App() {
       <main className="panel" ref={panel}>
         {screen.name === 'home' && (
           <Home
-            mode={mode} setMode={setMode} progress={progress} setPreview={setPreview}
+            mode={mode} setMode={setMode} setPreview={setPreview}
             resume={(session) => go({ name: 'quiz', session })}
             start={start}
             learn={(region) => go({ name: 'learn', region, index: 0 })}
@@ -105,6 +116,12 @@ export function App() {
           />
         )}
       </main>
+      <StatsPanel
+        stats={stats} progress={progress}
+        live={screen.name === 'quiz' ? { session: screen.session, last } : null}
+        setPreview={screen.name === 'home' ? setPreview : null}
+        review={() => start('Muscles ratés', MUSCLES.filter((m) => progress[m.id] === false))}
+      />
     </div>
   )
 }
@@ -112,20 +129,18 @@ export function App() {
 function Home(props: {
   mode: Mode
   setMode: (m: Mode) => void
-  progress: Progress
   setPreview: (r: RegionId | null) => void
   resume: (s: Session) => void
   start: (title: string, muscles: Muscle[], count?: number) => void
   learn: (r: Region) => void
 }) {
-  const { mode, progress, setPreview } = props
+  const { mode, setPreview } = props
   const [saved] = useState(loadSession)
-  const known = (list: Muscle[]) => list.filter((m) => progress[m.id]).length
   return (
     <>
       <header className="intro">
         <h1>Les 208 muscles du corps</h1>
-        <p>Un muscle s’allume en rouge, à toi de le nommer. Commence par une région, puis tente le quiz général.</p>
+        <p>Un muscle s’allume en rouge, à toi de le nommer.</p>
       </header>
 
       {saved && (
@@ -145,14 +160,11 @@ function Home(props: {
       </fieldset>
 
       <section className="general">
-        <div>
-          <h2>Quiz général</h2>
-          <p>{known(MUSCLES)} muscles sus sur 208</p>
-        </div>
+        <h2>Quiz général</h2>
         <div className="actions">
           {[20, 50, 208].map((n) => (
             <button key={n} className={n === 208 ? 'btn primary' : 'btn'} onClick={() => props.start('Quiz général', MUSCLES, n)}>
-              {n === 208 ? 'Les 208' : `${n} au hasard`}
+              {n === 208 ? 'Les 208' : `${n} muscles`}
             </button>
           ))}
         </div>
@@ -166,11 +178,7 @@ function Home(props: {
             <li key={r.id} onMouseEnter={() => setPreview(r.id)} onFocus={() => setPreview(r.id)}>
               <div>
                 <h3>{r.name}</h3>
-                <p>{r.hint}</p>
-                <p className="count">
-                  <progress max={list.length} value={known(list)} aria-label={`Muscles sus, ${r.name}`} />
-                  {known(list)} sur {list.length}
-                </p>
+                <p>{list.length} muscles</p>
               </div>
               <div className="actions">
                 <button className="btn" aria-label={`Apprendre : ${r.name}`} onClick={() => props.learn(r)}>Apprendre</button>
@@ -283,7 +291,7 @@ function Question(props: {
       </nav>
       <progress className="line" max={session.ids.length} value={session.index + (done ? 1 : 0)} aria-label="Avancement du quiz" />
       <h1 className="ask">Quel est ce muscle ?</h1>
-      {session.title.startsWith('Quiz général') && <p className="where">{regionName(muscle.region)}</p>}
+      {/^(Quiz général|Muscles ratés)/.test(session.title) && <p className="where">{regionName(muscle.region)}</p>}
 
       {session.mode === 'choix' ? (
         <ol className="choices">

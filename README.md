@@ -12,6 +12,7 @@ Un muscle s’allume en rouge sur un corps en 3D que l’on peut tourner, et il 
 - Douze quiz par région : visage, yeux et gorge, cou, buste, dos, épaule et bras, avant-bras, main, hanche, cuisse, jambe, pied.
 - Un quiz général : 20 ou 50 muscles au hasard, ou les 208. Il se reprend là où on l’a quitté.
 - Deux façons de répondre : choisir parmi quatre noms ou écrire le nom (petites fautes, anciens noms et latin acceptés).
+- Un tableau de bord : quiz à gauche, corps au centre, statistiques à droite (réussite, série, 7 derniers jours, régions). Tout reste dans le navigateur.
 - Un mode « Apprendre » par région, avec le nom latin et le rôle de chaque muscle.
 
 Le corps compte plus de 600 muscles. La liste en retient 208 : une paire gauche et droite compte pour un seul, et certains petits muscles répétés sont regroupés. Elle se modifie dans `src/muscles/data.ts`. `scripts/build-muscles-model.mjs` refabrique le modèle 3D et les angles de vue.

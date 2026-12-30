@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Stage, type Shot } from './stage'
 
-export function Viewer({ shot, children }: { shot: Shot; children?: React.ReactNode }) {
+export function Viewer({ shot, label, children }: { shot: Shot; label: string | null; children?: React.ReactNode }) {
+  const marker = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const stage = useRef<Stage | null>(null)
   const latest = useRef(shot)
@@ -20,6 +21,11 @@ export function Viewer({ shot, children }: { shot: Shot; children?: React.ReactN
     }
     let alive = true
     stage.current = current
+    current.onMarker = (x, y, right) => {
+      if (!marker.current) return
+      marker.current.style.transform = `translate(${x}px, ${y}px)`
+      marker.current.dataset.side = x + 60 + (marker.current.firstElementChild as HTMLElement).offsetWidth > right ? 'left' : 'right'
+    }
     current.show(latest.current)
     current.load(new URL('anatomy.glb', document.baseURI).href, (r) => alive && setRatio(r)).then(
       () => alive && setState('ready'),
@@ -35,11 +41,14 @@ export function Viewer({ shot, children }: { shot: Shot; children?: React.ReactN
   useEffect(() => {
     latest.current = shot
     stage.current?.show(shot)
-  }, [shot])
+  }, [shot, label])
 
   return (
     <section className="stage" aria-label="Modèle 3D du corps" data-state={state}>
       <div ref={host} className="canvas" />
+      {state === 'ready' && label && (
+        <div ref={marker} className="marker" aria-hidden="true"><span>{label}</span></div>
+      )}
       {state === 'loading' && (
         <p className="stage-note" role="status">
           Chargement du corps en 3D… {Math.round(ratio * 100)} %
