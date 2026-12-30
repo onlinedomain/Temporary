@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Les 208 muscles du corps",
+  "short_name": "208 muscles",
+  "description": "Apprends le nom de 208 muscles avec des quiz en 3D.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07151c",
+  "theme_color": "#07151c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

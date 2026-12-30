@@ -6,6 +6,7 @@ import {
 } from './quiz'
 import type { Shot } from './stage'
 import { loadStats, record, saveStats } from './stats'
+import { useInstall, useUpdates } from './pwa'
 import { StatsPanel } from './StatsPanel'
 import { Viewer } from './Viewer'
 
@@ -27,6 +28,8 @@ export function App() {
   const [preview, setPreview] = useState<RegionId | null>(null)
   const [isolate, setIsolate] = useState(false)
   const [wide, setWide] = useState(false)
+
+  useUpdates(screen.name === 'home')
 
   const panel = useRef<HTMLElement>(null)
 
@@ -136,12 +139,18 @@ function Home(props: {
 }) {
   const { mode, setPreview } = props
   const [saved] = useState(loadSession)
+  const { kind, install } = useInstall()
   return (
     <>
       <header className="intro">
         <h1>Les 208 muscles du corps</h1>
         <p>Un muscle s’allume en rouge, à toi de le nommer.</p>
       </header>
+
+      {kind === 'button' && <button className="btn" onClick={install}>Installer l’application</button>}
+      {kind === 'ios' && (
+        <p className="install">Pour l’installer : ouvre le menu Partager de Safari, puis « Sur l’écran d’accueil ».</p>
+      )}
 
       {saved && (
         <button className="btn primary resume" onClick={() => props.resume(saved)}>

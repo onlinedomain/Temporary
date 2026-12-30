@@ -8,7 +8,7 @@
     "engine": "node scripts/copy-engine.mjs",
     "dev": "npm run engine && vite",
     "dev:muscles": "vite --config vite.muscles.config.ts",
-    "build:muscles": "tsc --noEmit && vite build --config vite.muscles.config.ts",
+    "build:muscles": "tsc --noEmit && vite build --config vite.muscles.config.ts && node scripts/stamp-muscles.mjs",
     "build": "npm run engine && npm run build:muscles && vite build && node -e \"fs.cpSync('muscles','dist/muscles',{recursive:true})\"",
     "preview": "vite preview",
     "test": "vitest run"
