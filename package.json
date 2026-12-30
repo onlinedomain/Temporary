@@ -12,10 +12,13 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.2",
+    "@types/three": "^0.188.0",
     "chess.js": "^1.4.0",
     "react": "^19.3.1",
     "react-chessboard": "^5.12.4",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

@@ -1,4 +1,24 @@
-# Coach d’échecs
+# Temporary
+
+Deux sites statiques dans un même dépôt, publiés ensemble :
+
+- `muscles/` : **Les 208 muscles du corps**, des quiz d’anatomie en 3D.
+- à la racine : **Coach d’échecs**, décrit plus bas.
+
+## Les 208 muscles du corps
+
+Un muscle s’allume en rouge sur un corps en 3D que l’on peut tourner, et il faut le nommer.
+
+- Douze quiz par région : visage, yeux et gorge, cou, buste, dos, épaule et bras, avant-bras, main, hanche, cuisse, jambe, pied.
+- Un quiz général : 20 ou 50 muscles au hasard, ou les 208. Il se reprend là où on l’a quitté.
+- Deux façons de répondre : choisir parmi quatre noms ou écrire le nom (petites fautes, anciens noms et latin acceptés).
+- Un mode « Apprendre » par région, avec le nom latin et le rôle de chaque muscle.
+
+Le corps compte plus de 600 muscles. La liste en retient 208 : une paire gauche et droite compte pour un seul, et certains petits muscles répétés sont regroupés. Elle se modifie dans `src/muscles/data.ts`. `scripts/build-muscles-model.mjs` refabrique le modèle 3D et les angles de vue.
+
+En local, `npm run dev`, puis ouvrir `/muscles/`.
+
+## Coach d’échecs
 
 Application web installable (PWA) pour apprendre les échecs avec un coach virtuel. Gratuite, sans compte, et utilisable hors ligne après la première visite.
 
@@ -7,7 +27,7 @@ Application web installable (PWA) pour apprendre les échecs avec un coach virtu
 
 Stockfish tourne dans le navigateur et calcule. `src/coach.ts` transforme ses calculs en explications.
 
-## Développement
+### Développement
 
 ```bash
 npm install
@@ -18,6 +38,8 @@ npm run build   # version de production dans dist/
 
 Chaque envoi sur `main` publie le site avec GitHub Pages (Settings → Pages → Source : GitHub Actions).
 
-## Licence
+## Licences
 
-GPL-3.0, comme [Stockfish.js](https://github.com/nmrugg/stockfish.js).
+Code : GPL-3.0, comme [Stockfish.js](https://github.com/nmrugg/stockfish.js).
+
+Modèle 3D (`public/muscles/anatomy.glb`) : CC BY-SA 4.0, voir `public/muscles/LICENSE.md`.
